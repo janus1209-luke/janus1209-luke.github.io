@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
 Disallow: /gear-pick-store/products/
+
 Sitemap: https://janus1209-luke.github.io/sitemap.xml
