@@ -72,6 +72,7 @@ h1{font-size:clamp(26px,6.4vw,38px);line-height:1.15;letter-spacing:-.025em;marg
 #big{font-size:clamp(26px,6.6vw,36px);line-height:1.2;font-weight:800;letter-spacing:-.03em;margin:0;text-wrap:balance}
 #big em{font-style:normal;color:var(--key)}
 #big.loss em{color:var(--bad)}
+#big.zero em{color:var(--sub)}
 #say{margin:-4px 0 0;font-size:14.5px;color:var(--sub);min-height:1.4em}
 #say.loss{color:var(--bad)}
 .tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px}
@@ -82,6 +83,7 @@ h1{font-size:clamp(26px,6.4vw,38px);line-height:1.15;letter-spacing:-.025em;marg
 #targetLine{font-size:14.5px;margin:0}
 #targetLine b{font-weight:700}
 .dim{opacity:.45}
+@media (min-width:860px){.out{justify-content:space-between;gap:16px}}
 
 .upsell{margin-top:18px;border-radius:16px;border:1px solid var(--line);background:linear-gradient(180deg,var(--soft),var(--card) 62%);box-shadow:var(--shadow);padding:18px}
 .kit-label{display:inline-block;font-size:11.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--key);margin-bottom:6px}
@@ -368,6 +370,7 @@ footer p{margin:0 0 8px}
     }
     if (fee >= 100){
       big.innerHTML = "Fees take the whole sale";
+      big.classList.remove("zero");
       big.classList.add("loss");
       say.className = "loss";
       say.textContent = "A fee rate of 100% or more leaves nothing. Enter the rate your platform actually charges.";
@@ -387,6 +390,7 @@ footer p{margin:0 0 8px}
 
     var loss = profit < 0;
     big.classList.toggle("loss", loss);
+    big.classList.toggle("zero", profit === 0);
     say.className = loss ? "loss" : "";
     big.innerHTML = loss
       ? "You lose <em>" + usd2.format(Math.abs(profit)) + "</em> per sale"
