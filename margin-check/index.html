@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Profit Margin Calculator (Fees Included) — 10-Second Check</title>
+<meta name="description" content="Free profit margin calculator with fees and fixed costs. Enter price, unit cost and fee % to see profit per sale, margin, markup, break-even units and break-even revenue instantly. No sign-up.">
+<link rel="canonical" href="https://janus1209-luke.github.io/margin-check/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Profit Margin Calculator (Fees Included) — Margin Check">
+<meta property="og:description" content="See what you keep on every sale, and how many units you must sell to cover fixed costs. Free, instant, numbers stay in your browser.">
+<meta property="og:url" content="https://janus1209-luke.github.io/margin-check/">
+<meta name="twitter:card" content="summary">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-XSVJ68ZNSJ"></script>
+<script>try{if(location.search.includes('noga=1'))localStorage.setItem('noga','1');if(localStorage.getItem('noga'))window['ga-disable-G-XSVJ68ZNSJ']=true}catch(e){}window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-XSVJ68ZNSJ');</script>
+<style>
+:root{
+  --bg:#f5f8f6;--card:#ffffff;--ink:#0f1a15;--sub:#5a6b62;--line:#dce5e0;
+  --key:#0a7d52;--key-ink:#ffffff;--soft:#e8f4ee;--bad:#b3261e;--bad-soft:#fdeceb;
+  --shadow:0 1px 2px rgba(15,26,21,.05),0 8px 24px -12px rgba(15,26,21,.15);
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#0b0f0d;--card:#141a17;--ink:#e9f0ec;--sub:#9aaba2;--line:#26302b;
+    --key:#4fd39a;--key-ink:#07150f;--soft:#16241d;--bad:#ff9a8f;--bad-soft:#2a1a18;
+    --shadow:0 1px 2px rgba(0,0,0,.4),0 10px 30px -14px rgba(0,0,0,.8);
+    color-scheme:dark;
+  }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;letter-spacing:-.005em}
+a{color:var(--key)}
+:focus-visible{outline:3px solid var(--key);outline-offset:2px;border-radius:4px}
+.wrap{max-width:960px;margin:0 auto;padding:0 18px 72px}
+header{border-bottom:1px solid var(--line)}
+.nav{max-width:960px;margin:0 auto;padding:12px 18px;display:flex;align-items:center;gap:16px}
+.brand{font-weight:700;font-size:15px;text-decoration:none;color:var(--ink);letter-spacing:-.01em}
+.brand span{color:var(--sub);font-weight:500}
+.nav nav{margin-left:auto;display:flex;gap:16px;font-size:14px}
+.nav nav a{color:var(--sub);text-decoration:none}
+.nav nav a:hover,.nav nav a:focus-visible{color:var(--key);text-decoration:underline}
+
+.hero{padding:26px 0 18px}
+h1{font-size:clamp(26px,6.4vw,38px);line-height:1.15;letter-spacing:-.025em;margin:0 0 8px;font-weight:800;text-wrap:balance}
+.hero p{margin:0;color:var(--sub);font-size:16px;max-width:56ch}
+.hero .hint{margin-top:8px;font-size:13.5px;color:var(--sub)}
+
+.calc{display:grid;gap:14px;grid-template-columns:1fr;align-items:start}
+@media (min-width:860px){.calc{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:stretch}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:var(--shadow)}
+
+.field{padding:9px 0;border-bottom:1px solid var(--line)}
+.field:last-of-type{border-bottom:0}
+.field label{display:block;font-size:14px;font-weight:600;margin-bottom:4px}
+.field .help{display:block;font-size:12.5px;color:var(--sub);margin-top:4px}
+.inp{display:flex;align-items:center;gap:8px;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:0 12px;transition:border-color .15s}
+.inp:focus-within{border-color:var(--key);box-shadow:0 0 0 3px var(--soft)}
+.inp input{width:100%;min-width:0;border:0;background:none;color:var(--ink);font:inherit;font-weight:600;font-size:17px;padding:11px 0;text-align:right;outline:none}
+.inp .unit{color:var(--sub);font-size:14px;white-space:nowrap}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:420px){.two{grid-template-columns:1fr}}
+
+.target{border:0;padding:12px 0 2px;margin:0}
+.target legend{font-size:14px;font-weight:600;padding:0}
+.chips{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
+.chip{border:1px solid var(--line);background:var(--bg);color:var(--sub);font:inherit;font-size:14px;font-weight:600;padding:7px 14px;border-radius:999px;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--key);border-color:var(--key);color:var(--key-ink)}
+
+.out{display:flex;flex-direction:column;gap:14px;justify-content:center}
+#big{font-size:clamp(26px,6.6vw,36px);line-height:1.2;font-weight:800;letter-spacing:-.03em;margin:0;text-wrap:balance}
+#big em{font-style:normal;color:var(--key)}
+#big.loss em{color:var(--bad)}
+#say{margin:-4px 0 0;font-size:14.5px;color:var(--sub);min-height:1.4em}
+#say.loss{color:var(--bad)}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tile{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.tile .k{display:block;font-size:12px;color:var(--sub);text-transform:uppercase;letter-spacing:.04em;font-weight:600}
+.tile .v{display:block;font-size:19px;font-weight:700;letter-spacing:-.02em;margin-top:2px}
+.tile .v small{font-size:12px;font-weight:500;color:var(--sub);letter-spacing:0}
+#targetLine{font-size:14.5px;margin:0}
+#targetLine b{font-weight:700}
+.dim{opacity:.45}
+
+.upsell{margin-top:18px;border-radius:16px;border:1px solid var(--line);background:linear-gradient(180deg,var(--soft),var(--card) 62%);box-shadow:var(--shadow);padding:18px}
+.kit-label{display:inline-block;font-size:11.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--key);margin-bottom:6px}
+.upsell h2{font-size:20px;line-height:1.3;margin:0 0 8px;letter-spacing:-.02em;font-weight:750}
+.upsell p{margin:0 0 12px;color:var(--sub);font-size:14.5px;max-width:62ch}
+.btn{display:inline-block;background:var(--key);color:var(--key-ink);font-weight:700;text-decoration:none;padding:12px 18px;border-radius:10px;font-size:15px}
+.btn:hover,.btn:focus-visible{filter:brightness(1.06)}
+.links{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:12px;font-size:14px}
+.links a{color:var(--sub);text-decoration:none;font-weight:600}
+.links a:hover,.links a:focus-visible{color:var(--key);text-decoration:underline}
+
+article{margin-top:40px}
+article h2{font-size:20px;margin:34px 0 8px;letter-spacing:-.02em}
+article h2:first-child{margin-top:0}
+article p,article li{color:var(--ink);font-size:15.5px}
+article .lede{font-size:16.5px}
+article ul{padding-left:20px;margin:10px 0}
+code{font:14px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--soft);padding:2px 6px;border-radius:5px}
+table{width:100%;border-collapse:collapse;font-size:14.5px;margin:12px 0}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line)}
+th{font-size:12.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--sub)}
+td:last-child,th:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.faq{margin-top:10px}
+.faq details{border-bottom:1px solid var(--line);padding:12px 0}
+.faq summary{cursor:pointer;font-weight:650;font-size:15.5px}
+.faq details p{margin:8px 0 0;color:var(--sub);font-size:14.5px}
+.note{font-size:13px;color:var(--sub)}
+
+footer{margin-top:48px;border-top:1px solid var(--line);padding:20px 0 0;font-size:13px;color:var(--sub)}
+.foot-links{display:flex;flex-wrap:wrap;gap:8px 18px;margin-bottom:10px}
+.foot-links a{color:var(--sub)}
+footer p{margin:0 0 8px}
+</style>
+</head>
+<body>
+<header>
+  <div class="nav">
+    <a class="brand" href="/">GearPick <span>· Free Tools</span></a>
+    <nav aria-label="Tools and store">
+      <a href="/margin-check/" aria-current="page">Margin</a>
+      <a href="/gear-pick-store/digital/">Digital kits</a>
+      <a href="/gear-pick-store/">Store ↗</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="hero">
+    <h1>Profit Margin Calculator — fees included</h1>
+    <p>See what you actually keep on every sale, and how many units you must sell to cover your fixed costs.</p>
+    <p class="hint">Numbers stay in your browser — nothing you type is sent or stored.</p>
+  </div>
+
+  <section class="calc" aria-label="Margin and break-even calculator">
+    <form class="card" id="form" onsubmit="return false" autocomplete="off">
+      <div class="two">
+        <div class="field">
+          <label for="price">Selling price ($)</label>
+          <div class="inp"><input id="price" inputmode="decimal" value="25" aria-describedby="priceHelp"><span class="unit">USD</span></div>
+          <span class="help" id="priceHelp">What the buyer pays for one item.</span>
+        </div>
+        <div class="field">
+          <label for="cost">Cost per unit ($)</label>
+          <div class="inp"><input id="cost" inputmode="decimal" value="9" aria-describedby="costHelp"><span class="unit">USD</span></div>
+          <span class="help" id="costHelp">Product + shipping + packaging. Flat per-order fees go here too.</span>
+        </div>
+      </div>
+      <div class="two">
+        <div class="field">
+          <label for="fee">Fees (% of sale)</label>
+          <div class="inp"><input id="fee" inputmode="decimal" value="13.5" aria-describedby="feeHelp"><span class="unit">%</span></div>
+          <span class="help" id="feeHelp">Platform + payment % taken from the sale.</span>
+        </div>
+        <div class="field">
+          <label for="fixed">Monthly fixed costs ($)</label>
+          <div class="inp"><input id="fixed" inputmode="decimal" value="2000" aria-describedby="fixedHelp"><span class="unit">USD</span></div>
+          <span class="help" id="fixedHelp">Rent, software, subscriptions — costs that do not change per sale.</span>
+        </div>
+      </div>
+      <fieldset class="target">
+        <legend>Target profit margin</legend>
+        <div class="chips" role="group" aria-label="Target profit margin">
+          <button type="button" class="chip" data-t="20" aria-pressed="false">20%</button>
+          <button type="button" class="chip" data-t="30" aria-pressed="true">30%</button>
+          <button type="button" class="chip" data-t="40" aria-pressed="false">40%</button>
+          <button type="button" class="chip" data-t="50" aria-pressed="false">50%</button>
+        </div>
+      </fieldset>
+    </form>
+
+    <div class="out card" aria-live="polite">
+      <p id="big">You keep <em>$12.63</em> per sale</p>
+      <p id="say">Of the $25 a buyer pays, $9 goes to the unit and $3.38 to fees.</p>
+      <div class="tiles">
+        <div class="tile"><span class="k">Profit margin</span><span class="v" id="tMargin">50.5%</span></div>
+        <div class="tile"><span class="k">Markup on cost</span><span class="v" id="tMarkup">140%</span></div>
+        <div class="tile"><span class="k">Break-even price</span><span class="v" id="tBePrice">$10.40</span></div>
+        <div class="tile"><span class="k">Break-even units</span><span class="v" id="tUnits">159<small> /mo</small></span></div>
+      </div>
+      <p id="targetLine">To keep a <b>30% margin</b>, charge <b>$15.93</b>.</p>
+      <p class="note" id="revNote">Break-even revenue: $3,975 a month at $25 per unit.</p>
+    </div>
+  </section>
+
+  <aside class="upsell">
+    <span class="kit-label">GearPick kit</span>
+    <h2>Need a full 12-month forecast &amp; cashflow model?</h2>
+    <p>One sale is a check. A year is a plan. The Business Plan &amp; Revenue FCST Kit gives you 12 months of sales, COGS, opex and cash flow in one Excel workbook — three scenarios, monthly KPIs and a one-page plan you can hand to a bank or an investor.</p>
+    <a class="btn" id="ctaPrimary" href="https://janusphere2.gumroad.com/l/finance-fcst-kit?utm_source=gear_pick_tools&amp;utm_medium=free_tool&amp;utm_campaign=margin_check&amp;utm_content=result_primary" data-product="finance-fcst-kit" data-placement="result_primary">See the kit — $15 →</a>
+    <div class="links">
+      <a href="https://janusphere2.gumroad.com/l/shop-planner?utm_source=gear_pick_tools&amp;utm_medium=free_tool&amp;utm_campaign=margin_check&amp;utm_content=result_secondary" data-product="shop-planner" data-placement="result_secondary">Small Shop Business Planner — $29</a>
+      <a href="https://janusphere2.gumroad.com/l/all-in-one-bundle?utm_source=gear_pick_tools&amp;utm_medium=free_tool&amp;utm_campaign=margin_check&amp;utm_content=bundle" data-product="all-in-one-bundle" data-placement="bundle">All four kits — $49 (instead of $78)</a>
+      <a href="https://janus1209-luke.github.io/gear-pick-store/samples/Finance_FCST_Sample.pdf" target="_blank" rel="noopener">Free sample PDF</a>
+      <a href="https://janus1209-luke.github.io/gear-pick-store/digital/" data-product="store" data-placement="result_links">GearPick Store →</a>
+    </div>
+  </aside>
+
+  <article>
+    <h2>How the calculator works</h2>
+    <p class="lede">Enter your selling price, what one unit costs you, the percentage your platform and payment processor take, and your monthly fixed costs. The calculator subtracts cost and fees from the price to show what you keep per sale, then divides your fixed costs by that amount to show how many units you must sell to break even.</p>
+
+    <table>
+      <caption class="note" style="text-align:left;padding-bottom:6px">The six formulas behind the numbers</caption>
+      <thead><tr><th scope="col">Measure</th><th scope="col">Formula</th></tr></thead>
+      <tbody>
+        <tr><td>What you keep per sale</td><td>Price − Cost − (Price × Fee%)</td></tr>
+        <tr><td>Profit margin</td><td>Profit ÷ Price</td></tr>
+        <tr><td>Markup on cost</td><td>Profit ÷ Cost</td></tr>
+        <tr><td>Break-even price</td><td>Cost ÷ (1 − Fee%)</td></tr>
+        <tr><td>Break-even units</td><td>Monthly fixed costs ÷ Profit per sale</td></tr>
+        <tr><td>Price for a target margin</td><td>Cost ÷ (1 − Fee% − Target margin)</td></tr>
+      </tbody>
+    </table>
+
+    <h2>A worked example</h2>
+    <p>You sell an item for <strong>$25</strong>. The unit costs you <strong>$9</strong> including shipping, and your marketplace plus card processor take <strong>13.5%</strong> of the sale, or $3.38.</p>
+    <ul>
+      <li>What you keep: $25 − $9 − $3.38 = <strong>$12.63</strong></li>
+      <li>Profit margin: 12.63 ÷ 25 = <strong>50.5%</strong> (markup on cost: 140%)</li>
+      <li>Break-even price: 9 ÷ 0.865 = <strong>$10.40</strong> — below that, every sale loses money</li>
+      <li>With <strong>$2,000</strong> of monthly fixed costs: 2,000 ÷ 12.63 = 158.4, so <strong>159 sales a month</strong>, about <strong>$3,975</strong> in revenue, before you earn a cent of profit</li>
+      <li>To hold a <strong>30%</strong> margin you would charge 9 ÷ (1 − 0.135 − 0.30) = <strong>$15.93</strong></li>
+    </ul>
+
+    <h2>Margin and markup are not the same number</h2>
+    <p>Margin is profit as a share of the price you charge. Markup is profit as a share of what the item cost you. A $9 item sold for $25 carries a 50.5% margin but a 140% markup. Sellers who quote markup while thinking in margin usually aim too low: a "50% markup" on a $9 item is a $13.50 price, which is only a 33% margin. This tool shows both so the price you set survives the fees.</p>
+
+    <h2>Why fees change your break-even price</h2>
+    <p>Fees come off the top, so they raise the price you need before cost is even covered. At a 13.5% fee, a $9 unit must sell for at least $10.40 to break even — not $9. Each extra percentage point of fees pushes the break-even price up by roughly 1.2%. Enter your platform's current rate rather than a remembered one; marketplace and processor rates change, and a flat per-order fee belongs in cost per unit, where it behaves the same way.</p>
+
+    <h2>If you sell more than one product</h2>
+    <p>One product check answers today's question. Pricing a catalog asks for the year: how sales split across products, how cost of goods moves when volume grows, which month leaves the bank account short, and what happens if a supplier raises prices. That is a 12-month model with three scenarios and a monthly cash flow statement — the kind of file the FCST kit ships ready to fill in, so you are entering your numbers instead of building formulas.</p>
+    <p><a class="btn" href="https://janusphere2.gumroad.com/l/finance-fcst-kit?utm_source=gear_pick_tools&amp;utm_medium=free_tool&amp;utm_campaign=margin_check&amp;utm_content=bottom" data-product="finance-fcst-kit" data-placement="bottom">See the 12-month kit — $15 →</a></p>
+
+    <h2>Questions</h2>
+    <div class="faq">
+      <details>
+        <summary>What counts as a fixed cost?</summary>
+        <p>Anything you pay whether or not you sell that month: rent or storage, software subscriptions, insurance, salaried help, ad spend you have committed to. Leave it at 0 if you only want the per-sale picture, and the break-even unit line will say “no fixed costs”.</p>
+      </details>
+      <details>
+        <summary>Should shipping be in the cost or the price?</summary>
+        <p>Put what the buyer pays for shipping in the selling price and what shipping actually costs you in cost per unit. If you offer free shipping, add the shipping cost to the unit cost and leave the price as the full amount the buyer pays.</p>
+      </details>
+      <details>
+        <summary>Are the fee percentages the same on every platform?</summary>
+        <p>No. Etsy, Shopify with a card processor, Amazon, eBay, Stripe and PayPal all charge differently, and several charge a flat amount per order on top of a percentage. Use your platform's current published rate, and add flat per-order fees to the unit cost.</p>
+      </details>
+      <details>
+        <summary>Why is break-even price higher than my cost?</summary>
+        <p>Because fees are taken from the sale, not from the cost. To keep $9 after a 13.5% fee you must charge $9 ÷ 0.865 = $10.40. Selling at exactly your cost means losing the fee on every order.</p>
+      </details>
+      <details>
+        <summary>What does “target margin” mean in the last line?</summary>
+        <p>It is the profit share you want to keep after fees. The chips switch between 20%, 30%, 40% and 50%; the line then shows the price that delivers that margin at your current cost and fee rate. If the fee plus the target adds up to 100% or more, no price can reach it.</p>
+      </details>
+      <details>
+        <summary>Is this financial or tax advice?</summary>
+        <p>No. It is an arithmetic estimate based only on the numbers you type. Fee rates, tax treatment and what counts as a business cost vary by platform, country and situation — confirm them with your own records or an accountant.</p>
+      </details>
+    </div>
+  </article>
+
+  <footer>
+    <div class="foot-links">
+      <a href="https://janus1209-luke.github.io/gear-pick-store/">GearPick Store</a>
+      <a href="https://janus1209-luke.github.io/gear-pick-store/digital/">Digital kits</a>
+      <a href="/store-calculator/">손익분기점 계산기 (KR)</a>
+      <a href="/">Home</a>
+    </div>
+    <p>Estimate only — not financial, tax or legal advice. Fee rates change; check your platform's current pricing. Last checked: December 2026.</p>
+    <p>We use Google Analytics for visit statistics. Only page views and button clicks are counted — the numbers you type are never sent or stored.</p>
+  </footer>
+</main>
+
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@graph":[
+    {
+      "@type":"WebApplication",
+      "name":"Margin Check — Profit Margin Calculator",
+      "url":"https://janus1209-luke.github.io/margin-check/",
+      "applicationCategory":"BusinessApplication",
+      "operatingSystem":"Any",
+      "browserRequirements":"Requires JavaScript",
+      "description":"Free profit margin calculator that includes platform fees and monthly fixed costs, showing profit per sale, margin, markup, break-even units and break-even revenue.",
+      "offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}
+    },
+    {
+      "@type":"BreadcrumbList",
+      "itemListElement":[
+        {"@type":"ListItem","position":1,"name":"GearPick","item":"https://janus1209-luke.github.io/"},
+        {"@type":"ListItem","position":2,"name":"Margin Check","item":"https://janus1209-luke.github.io/margin-check/"}
+      ]
+    },
+    {
+      "@type":"FAQPage",
+      "mainEntity":[
+        {"@type":"Question","name":"What counts as a fixed cost?","acceptedAnswer":{"@type":"Answer","text":"Anything you pay whether or not you sell that month: rent or storage, software subscriptions, insurance, salaried help and committed ad spend. Leave it at 0 for the per-sale picture only."}},
+        {"@type":"Question","name":"Should shipping be in the cost or the price?","acceptedAnswer":{"@type":"Answer","text":"Put what the buyer pays for shipping in the selling price and what shipping costs you in cost per unit. With free shipping, add the shipping cost to unit cost."}},
+        {"@type":"Question","name":"Are the fee percentages the same on every platform?","acceptedAnswer":{"@type":"Answer","text":"No. Etsy, Shopify, Amazon, eBay, Stripe and PayPal each charge differently and often add a flat per-order fee. Use the platform's current published rate and add flat fees to unit cost."}},
+        {"@type":"Question","name":"Why is break-even price higher than my cost?","acceptedAnswer":{"@type":"Answer","text":"Fees are taken from the sale, not from the cost. To keep the full cost after a 13.5% fee you must charge cost divided by 0.865."}},
+        {"@type":"Question","name":"What does target margin mean?","acceptedAnswer":{"@type":"Answer","text":"It is the profit share you want to keep after fees. The calculator shows the price that delivers that margin at your current cost and fee rate; if fee plus target reaches 100% or more, no price can reach it."}},
+        {"@type":"Question","name":"Is this financial or tax advice?","acceptedAnswer":{"@type":"Answer","text":"No. It is an arithmetic estimate based only on the numbers entered. Fee rates, tax treatment and business cost rules vary; confirm with your own records or an accountant."}}
+      ]
+    }
+  ]
+}
+</script>
+
+<script>
+(function(){
+  "use strict";
+  var $ = function(id){ return document.getElementById(id); };
+  var priceEl = $("price"), costEl = $("cost"), feeEl = $("fee"), fixedEl = $("fixed");
+  var big = $("big"), say = $("say"), tMargin = $("tMargin"), tMarkup = $("tMarkup"),
+      tBePrice = $("tBePrice"), tUnits = $("tUnits"), targetLine = $("targetLine"), revNote = $("revNote");
+  var target = 30, calcSent = false;
+
+  var usd2 = new Intl.NumberFormat("en-US", {style:"currency", currency:"USD", minimumFractionDigits:2, maximumFractionDigits:2});
+  var usd0 = new Intl.NumberFormat("en-US", {style:"currency", currency:"USD", maximumFractionDigits:0});
+  var usdAuto = new Intl.NumberFormat("en-US", {style:"currency", currency:"USD", maximumFractionDigits:2});
+  var pct1 = new Intl.NumberFormat("en-US", {maximumFractionDigits:1});
+  var pct0 = new Intl.NumberFormat("en-US", {maximumFractionDigits:0});
+  var int0 = new Intl.NumberFormat("en-US", {maximumFractionDigits:0});
+
+  function raw(el){ return String(el.value).replace(/[^0-9.]/g, ""); }
+  function num(el){
+    var s = raw(el);
+    if (s === "" || s === ".") return null;
+    var v = parseFloat(s);
+    return isFinite(v) ? v : null;
+  }
+  function val(el, fallback){ var v = num(el); return v === null ? fallback : v; }
+
+  function track(name, params){
+    if (typeof gtag !== "function") return;
+    var p = {tool:"margin_check"};
+    if (params) for (var k in params) if (Object.prototype.hasOwnProperty.call(params, k)) p[k] = params[k];
+    gtag("event", name, p);
+  }
+
+  function clearAll(msg){
+    big.innerHTML = "Enter a selling price";
+    big.classList.remove("loss");
+    say.className = "";
+    say.textContent = msg;
+    tMargin.textContent = "—"; tMarkup.textContent = "—";
+    tBePrice.textContent = "—"; tUnits.textContent = "—";
+    targetLine.innerHTML = "Enter a selling price above $0 to see your numbers.";
+    revNote.textContent = "";
+  }
+
+  function recalc(){
+    var price = num(priceEl);
+    var cost = val(costEl, 0);
+    var fee = val(feeEl, 0);
+    var fixed = val(fixedEl, 0);
+
+    if (price === null || price <= 0){
+      clearAll("A selling price above $0 is the only number this calculator cannot guess.");
+      return;
+    }
+    if (fee >= 100){
+      big.innerHTML = "Fees take the whole sale";
+      big.classList.add("loss");
+      say.className = "loss";
+      say.textContent = "A fee rate of 100% or more leaves nothing. Enter the rate your platform actually charges.";
+      tMargin.textContent = "—"; tMarkup.textContent = "—";
+      tBePrice.textContent = "—"; tUnits.textContent = "—";
+      targetLine.textContent = "";
+      revNote.textContent = "";
+      return;
+    }
+
+    var feeAmt = price * fee / 100;
+    var profit = price - cost - feeAmt;
+    var margin = profit / price * 100;
+    var markup = cost > 0 ? profit / cost * 100 : null;
+    var bePrice = cost / (1 - fee / 100);
+    var beUnits = (fixed > 0 && profit > 0) ? Math.ceil(fixed / profit - 1e-9) : null;
+
+    var loss = profit < 0;
+    big.classList.toggle("loss", loss);
+    say.className = loss ? "loss" : "";
+    big.innerHTML = loss
+      ? "You lose <em>" + usd2.format(Math.abs(profit)) + "</em> per sale"
+      : "You keep <em>" + usd2.format(profit) + "</em> per sale";
+
+    if (loss){
+      say.textContent = "Of the " + usd2.format(price) + " a buyer pays, " + usd2.format(cost) +
+        " is unit cost and " + usd2.format(feeAmt) + " is fees. Every sale costs you money.";
+    } else if (profit === 0){
+      say.textContent = "Every dollar of the sale goes to cost and fees. Nothing is left for you.";
+    } else {
+      say.textContent = "Of the " + usd2.format(price) + " a buyer pays, " + usd2.format(cost) +
+        " goes to the unit and " + usd2.format(feeAmt) + " to fees.";
+    }
+
+    tMargin.textContent = pct1.format(margin) + "%";
+    tMarkup.textContent = markup === null ? "—" : pct0.format(markup) + "%";
+    tBePrice.textContent = usd2.format(bePrice);
+
+    if (fixed <= 0){
+      tUnits.innerHTML = "—<small> no fixed costs</small>";
+      revNote.textContent = "No monthly fixed costs entered, so there is no unit count to break even — every sale above the break-even price is profit.";
+    } else if (beUnits === null){
+      tUnits.innerHTML = "—";
+      revNote.textContent = "Break-even revenue: — . With no profit per sale, no number of units covers " + usd0.format(fixed) + " a month.";
+    } else {
+      tUnits.innerHTML = int0.format(beUnits) + "<small> /mo</small>";
+      revNote.textContent = "Break-even revenue: " + usd0.format(beUnits * price) +
+        " a month at " + usdAuto.format(price) + " per unit, to cover " + usd0.format(fixed) + " of fixed costs.";
+    }
+
+    var denom = 1 - fee / 100 - target / 100;
+    if (denom <= 0){
+      targetLine.innerHTML = "A <b>" + target + "% margin</b> is not reachable at a " + pct1.format(fee) + "% fee — the two add up to 100% or more.";
+    } else {
+      var tp = cost / denom;
+      var tpProfit = tp - cost - tp * fee / 100;
+      targetLine.innerHTML = "To keep a <b>" + target + "% margin</b>, charge <b>" + usd2.format(tp) +
+        "</b> <span class=\"note\">(" + usd2.format(tpProfit) + " stays with you per sale)</span>.";
+    }
+
+    if (!calcSent && num(priceEl) !== null && num(costEl) !== null && num(feeEl) !== null){
+      calcSent = true;
+      track("tool_calculate", {fixed_costs:"yes"});
+    }
+  }
+
+  function onInput(e){
+    var el = e.target;
+    var s = raw(el);
+    if (s !== String(el.value)) el.value = s;
+    recalc();
+  }
+
+  [priceEl, costEl, feeEl, fixedEl].forEach(function(el){
+    el.addEventListener("input", onInput);
+    el.addEventListener("change", function(){
+      var v = num(el);
+      if (v !== null) el.value = (Math.round(v * 100) / 100).toString();
+    });
+  });
+
+  Array.prototype.forEach.call(document.querySelectorAll(".chip"), function(btn){
+    btn.addEventListener("click", function(){
+      target = parseInt(btn.getAttribute("data-t"), 10) || 30;
+      Array.prototype.forEach.call(document.querySelectorAll(".chip"), function(b){
+        b.setAttribute("aria-pressed", b === btn ? "true" : "false");
+      });
+      recalc();
+      track("target_margin_change", {target: target});
+    });
+  });
+
+  Array.prototype.forEach.call(document.querySelectorAll("a[data-product]"), function(a){
+    a.addEventListener("click", function(){
+      track("cta_click", {product:a.getAttribute("data-product"), placement:a.getAttribute("data-placement")});
+    });
+  });
+
+  track("tool_view", {});
+  recalc();
+})();
+</script>
+</body>
+</html>
