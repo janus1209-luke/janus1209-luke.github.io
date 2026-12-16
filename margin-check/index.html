@@ -35,7 +35,7 @@ a{color:var(--key)}
 :focus-visible{outline:3px solid var(--key);outline-offset:2px;border-radius:4px}
 .wrap{max-width:960px;margin:0 auto;padding:0 18px 72px}
 header{border-bottom:1px solid var(--line)}
-.nav{max-width:960px;margin:0 auto;padding:12px 18px;display:flex;align-items:center;gap:16px}
+.nav{max-width:960px;margin:0 auto;padding:12px 18px;display:flex;align-items:center;gap:16px;flex-wrap:wrap;row-gap:6px}
 .brand{font-weight:700;font-size:15px;text-decoration:none;color:var(--ink);letter-spacing:-.01em}
 .brand span{color:var(--sub);font-weight:500}
 .nav nav{margin-left:auto;display:flex;gap:16px;font-size:14px}
@@ -116,6 +116,17 @@ footer{margin-top:48px;border-top:1px solid var(--line);padding:20px 0 0;font-si
 .foot-links{display:flex;flex-wrap:wrap;gap:8px 18px;margin-bottom:10px}
 .foot-links a{color:var(--sub)}
 footer p{margin:0 0 8px}
+@media (max-width:520px){
+  .nav{padding:10px 16px;gap:12px}
+  .nav nav{gap:12px;font-size:13px}
+  .wrap{padding:0 16px 64px}
+  .hero{padding:20px 0 14px}
+  .card{padding:15px}
+  .field{padding:8px 0}
+  .field .help{font-size:12px}
+  table{font-size:13.5px}
+  th,td{padding:7px 6px}
+}
 </style>
 </head>
 <body>
