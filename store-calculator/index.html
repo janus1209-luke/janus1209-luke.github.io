@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-XSVJ68ZNSJ"></script>
-<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-XSVJ68ZNSJ');</script>
+<script>try{if(location.search.includes('noga=1'))localStorage.setItem('noga','1');if(localStorage.getItem('noga'))window['ga-disable-G-XSVJ68ZNSJ']=true}catch(e){}window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-XSVJ68ZNSJ');</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>손익분기점 계산기 | 하루 손님 몇 명이면 남을까요? 무료</title>
@@ -36,7 +36,7 @@ ul{padding-left:20px}.n{color:var(--sub);font-size:14px}
 <p>이 계산기는 자리 잡은 뒤의 한 달만 봅니다. 문을 열고 손님이 늘기까지 통장이 버티는지는 알려 주지 못합니다.</p>
 <p><b>가게 사업계획 계산기</b>는 직접 만들어 파는 유료 상품입니다. 다음을 더 할 수 있습니다.</p>
 <ul><li>36개월 동안 통장에 남는 돈과 모자라는 달</li><li>대출금을 갚으려면 필요한 손님 수</li><li>손님이 적을 때와 많을 때 비교</li><li>무엇을 바꾸면 가장 많이 남는지</li><li>한 장 사업계획서 인쇄와 엑셀 파일 받기</li></ul>
-<p><a class="go" href="https://janusphere2.gumroad.com/l/shop-planner">가게 사업계획 계산기 보기</a></p>
+<p><a class="go" id="buy" href="https://janusphere2.gumroad.com/l/shop-planner?utm_source=store-calculator&amp;utm_medium=free_tool&amp;utm_campaign=2027_plan">가게 사업계획 계산기 보기</a></p>
 <p class="n">이 계산은 입력한 숫자에 따른 예상입니다. 몇 명이 방문했는지 보려고 Google 애널리틱스를 쓰지만, 입력한 숫자는 거기에도 보내지 않습니다. <a href="/">GearPick 첫 화면</a></p>
 </main>
 <script>
@@ -47,5 +47,6 @@ function go(){const net=v.price/1.1,c=net*(1-v.cogs/100)-v.price*v.fee/100,fix=v
 const mo=v.day<20,t=mo?v.day*v.days:v.day,e=Math.ceil(fix/c/(mo?1:v.days)-1e-9),p=v.day*v.days*c-fix;$("big").innerHTML=`${mo?"한 달":"하루"} 손님 <em>${n(e)}명</em>이면 남기 시작합니다.`;$("say").className=p<0?"bad":"";$("say").textContent=`손님 한 명이 올 때 ${n(Math.round(c))}원이 남습니다. ${mo?"한 달":"하루"} ${n(t)}명이면 ${p<0?`사장님 몫까지 챙기기에는 한 달에 ${won(-p)}이 모자랍니다.`:`사장님 몫을 챙기고도 한 달에 ${won(p)}이 남습니다.`}`}
 $("f").oninput=e=>{let x=parseFloat(e.target.value.replace(/[^0-9.]/g,""));x=Number.isFinite(x)?x:0;const k=e.target.id;v[k]=k==="cogs"||k==="fee"?Math.min(100,x):k==="days"?Math.min(31,x):x;go()};$("f").onchange=e=>{e.target.value=n(v[e.target.id])};go();
 </script>
+<script>document.getElementById('buy').addEventListener('click',function(){gtag('event','buy_click',{item:'shop-planner',place:'store-calculator',transport_type:'beacon'})});document.addEventListener('input',function(){gtag('event','calc_used',{place:'store-calculator'})},{once:true});</script>
 </body>
 </html>
